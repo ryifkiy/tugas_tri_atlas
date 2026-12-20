@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATLAS — Inventaris dan Absensi</title>
+<meta name="claude:search" content="ATLAS (Aplikasi Terpadu Logistik dan Absensi Sport): aplikasi web untuk unit kegiatan mahasiswa olahraga, berisi dashboard ringkasan, peminjaman dan pengembalian inventaris dengan riwayat, absensi kegiatan dengan daftar nama anggota yang bisa ditambah, serta satu akun admin. Tampilan charcoal dengan aksen oranye dan hijau, data bisa tersinkron antarperangkat.">
+<style>
+:root{--bg:#f5f5f5;--card:#fff;--ink:#2e3131;--mut:#656b6b;--line:#e1e3e3;--pri:#0a7a1f;--on:#fff;--cta:#f58c00;--on-cta:#2e3131;--acc:#f58c00;--bad:#b4452f;--badbg:#fbe9e5;--ok:#0a7a1f;--okbg:#e0f1e3;--warn:#8a5200;--warnbg:#fdeccc;--rail:#2e3131;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161818;--card:#232626;--ink:#f5f5f5;--mut:#a9afaf;--line:#3a3e3e;--pri:#4cc364;--on:#0f1a12;--cta:#f58c00;--on-cta:#2e3131;--acc:#f58c00;--bad:#ef8b73;--badbg:#3a1f19;--ok:#6fd585;--okbg:#17321d;--warn:#f5b84a;--warnbg:#3a2a0e;--rail:#1c1e1e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161818;--card:#232626;--ink:#f5f5f5;--mut:#a9afaf;--line:#3a3e3e;--pri:#4cc364;--on:#0f1a12;--cta:#f58c00;--on-cta:#2e3131;--acc:#f58c00;--bad:#ef8b73;--badbg:#3a1f19;--ok:#6fd585;--okbg:#17321d;--warn:#f5b84a;--warnbg:#3a2a0e;--rail:#1c1e1e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0;font-weight:700}
+.shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.rail{background:var(--rail);color:#f5f5f5;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{font:700 26px Georgia,serif;padding:0 10px 2px}.brand i{color:var(--acc);font-style:normal}.who{padding:0 10px 18px;color:#b4b9b9;font-size:13px}
+.rail a{display:block;padding:10px 12px;border-radius:8px;color:#d9dcdc;text-decoration:none;font-weight:600}
+.rail a.on{background:var(--acc);color:#2e3131}.rail .sp{flex:1}.rail button.lk{background:none;border:0;color:#b4b9b9;text-align:left;padding:10px 12px;font:inherit;cursor:pointer}
+main{padding:28px clamp(16px,4vw,40px) 48px;max-width:1040px;width:100%}
+h1{font-size:30px;margin-bottom:4px}.sub{color:var(--mut);margin:0 0 22px}h2{font-size:19px;margin:26px 0 10px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.big{font:700 44px/1 Georgia,serif;color:var(--pri)}.card .l{color:var(--mut);font-size:13px;margin-top:6px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:var(--rail);color:#f5f5f5;border-radius:12px;padding:22px 26px;margin-bottom:14px}
+.hero .big{color:var(--acc);font-size:64px}.hero p{margin:0;color:#c4c8c8}.hero ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.hero li{background:rgba(255,255,255,.1);border-radius:999px;padding:4px 12px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{color:var(--mut);font-weight:600;font-size:13px}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}.tw table th:first-child,.tw table td:first-child{padding-left:16px}
+.f{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end}
+label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:600}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:40px;width:100%}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:8px;padding:9px 16px;min-height:40px;cursor:pointer;background:var(--cta);color:var(--on-cta)}
+.btn:hover{filter:brightness(1.06)}
+.btn.s{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}.btn.d{background:var(--bad);color:#fff}.btn.sm{padding:5px 11px;min-height:32px;font-size:13px}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}.t-ok{background:var(--okbg);color:var(--ok)}.t-bad{background:var(--badbg);color:var(--bad)}.t-w{background:var(--warnbg);color:var(--warn)}
+.msg{border-radius:8px;padding:10px 14px;margin-bottom:14px;font-weight:600}.msg.ok{background:var(--okbg);color:var(--ok)}.msg.er{background:var(--badbg);color:var(--bad)}
+.mut{color:var(--mut)}.empty{padding:22px;text-align:center;color:var(--mut)}.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.login{max-width:380px;margin:12vh auto;padding:0 16px}.login h1{font-size:40px}.login .brand i{color:var(--acc)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:9}.modal .card{max-width:380px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 12px;font-size:14px}.chip button{border:0;background:transparent;color:var(--mut);cursor:pointer;width:28px;height:28px;border-radius:50%;font:inherit;line-height:1}.chip button:hover{background:var(--badbg);color:var(--bad)}
+.sync{font-size:12px;color:var(--mut);margin:28px 0 0}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;min-width:70px}.bar b{display:block;height:100%;background:var(--pri)}
+@media(max-width:780px){.shell{display:block}.rail{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5;gap:2px}
+.rail .brand,.rail .who,.rail .sp{display:none}.rail a,.rail button.lk{flex:1;text-align:center;padding:9px 2px;font-size:12px}main{padding-bottom:90px}.hm{display:none}.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const K = 'ukmo_v1', $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), ago = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const BLN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'], tgl = s => { if (!s) return '–'; const [y, m, d] = s.split('-'); return +d + ' ' + BLN[m - 1] + ' ' + y; };
+const ss = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} }, del: k => { try { sessionStorage.removeItem(k); } catch (e) {} } };
+let FL = null, MODAL = null, EDIT = null, EITEM = null, SES = null, Q = '';
+let CLOUD = null, SYNC = 'lokal', LAST = '', BUSY = false, DIRTY = false, PEND = false;
+const num = (v, d = 0) => Number.isFinite(+v) && v !== null && v !== '' ? +v : d, str = (v, n = 120) => String(v ?? '').slice(0, n), dt = v => /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null;
+const sha = async t => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('atlas|' + t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); };
+const ADMIN_PH = '68313a83c6cd96441974cebd52f2f8c3dfc86648079df76fca9ef3378685c6f3';
+
+// ---------- data ----------
+function seed() {
+  const d = {seq: 100, users: [{id: 1, nama: 'Admin ATLAS', un: 'admin', ph: ADMIN_PH, role: 'admin'}], members: [[2, 'Rani Putri'], [3, 'Dimas Pratama'], [4, 'Salsa Nur'], [5, 'Bagas Wijaya']].map(([id, nama]) => ({id, nama})),
+    items: [], loans: [], att: []};
+  [['Proyektor', 'Elektronik', 2], ['Kabel HDMI', 'Elektronik', 5], ['Speaker portabel', 'Audio', 2], ['Tenda dome', 'Perlengkapan', 3], ['Kamera mirrorless', 'Dokumentasi', 1]].forEach(([n, k, s], i) => d.items.push({id: 11 + i, nama: n, kat: k, stok: s}));
+  const L = (item, qty, who, p, due, back, need) => d.loans.push({id: ++d.seq, item, qty, who, pinjam: ago(p), due: ago(due), kembali: back === null ? null : ago(back), perlu: need});
+  L(11, 1, 'Rani Putri', -8, -5, -5, 'Rapat evaluasi'); L(13, 1, 'Dimas Pratama', -6, -4, -3, 'Acara bakti sosial');   // riwayat (satu terlambat)
+  L(14, 2, 'Bagas Wijaya', -2, 2, null, 'Latihan lapangan'); L(11, 1, 'Salsa Nur', -4, -1, null, 'Seminar kampus'); // sedang dipinjam (satu lewat tenggat)
+  const a = (t, k, r) => d.att.push({id: ++d.seq, tgl: ago(t), kegiatan: k, rec: r});
+  a(-7, 'Rapat rutin', {2: 'Hadir', 3: 'Izin', 4: 'Hadir', 5: 'Alpa'}); a(-1, 'Latihan bersama', {2: 'Hadir', 3: 'Hadir', 4: 'Sakit', 5: 'Hadir'});
+  return d;
+}
+// Membersihkan dan menormalkan data (dari browser atau dari perangkat lain) sebelum dipakai.
+// Daftar anggota dipisah dari akun; data lama yang masih punya banyak akun dimigrasi: anggota biasa menjadi nama anggota, akun yang tersisa hanya satu admin.
+function clean(d) {
+  const ok = x => x && Number.isFinite(+x.id), ST = ['Hadir', 'Izin', 'Sakit', 'Alpa'];
+  const old = Array.isArray(d.users) ? d.users.filter(ok) : [];
+  const adm = old.find(x => x.role === 'admin') || (Array.isArray(d.members) ? old[0] : null);
+  const o = {seq: Math.max(100, num(d.seq, 100)), users: [], members: [], items: [], loans: [], att: []};
+  if (adm) { const u = {id: num(adm.id), nama: str(adm.nama, 60), un: str(adm.un, 20), role: 'admin'}; if (typeof adm.ph === 'string' && /^[0-9a-f]{64}$/.test(adm.ph)) u.ph = adm.ph; else u.pw = str(adm.pw, 100); o.users.push(u); }
+  else o.users.push({id: 1, nama: 'Admin ATLAS', un: 'admin', ph: ADMIN_PH, role: 'admin'});
+  const mem = Array.isArray(d.members) ? d.members.filter(ok) : old.filter(x => x.role !== 'admin');
+  o.members = mem.map(x => ({id: num(x.id), nama: str(x.nama, 60)}));
+  o.items = (Array.isArray(d.items) ? d.items : []).filter(ok).map(x => ({id: num(x.id), nama: str(x.nama, 60), kat: str(x.kat, 30), stok: Math.max(0, Math.floor(num(x.stok)))}));
+  o.loans = (Array.isArray(d.loans) ? d.loans : []).filter(ok).map(x => ({id: num(x.id), item: num(x.item), qty: Math.max(1, Math.floor(num(x.qty, 1))), who: str(x.who, 60), pinjam: dt(x.pinjam) || '', due: dt(x.due) || '', kembali: dt(x.kembali), perlu: str(x.perlu, 80)}));
+  o.att = (Array.isArray(d.att) ? d.att : []).filter(ok).map(x => { const rec = {}; Object.keys(x.rec || {}).forEach(k => { if (/^\d+$/.test(k) && ST.includes(x.rec[k])) rec[k] = x.rec[k]; }); return {id: num(x.id), tgl: dt(x.tgl) || '', kegiatan: str(x.kegiatan, 60), rec}; });
+  o.seq = Math.max(o.seq, ...[...o.items, ...o.loans, ...o.att, ...o.members, ...o.users].map(x => x.id));
+  return o;
+}
+const norm = d => JSON.stringify(clean(d));
+let DB = (() => { try { const d = JSON.parse(localStorage.getItem(K)); if (d && d.users && d.items && d.loans && d.att) return clean(d); } catch (e) {} return seed(); })();
+function save() { let ok = true; try { localStorage.setItem(K, JSON.stringify(DB)); } catch (e) { ok = false; } push();
+  if (!ok && !CLOUD) { FL = ['er', 'Data belum tersimpan karena penyimpanan browser penuh atau diblokir.']; return false; } return true; }
+const typing = () => { const a = document.activeElement; return !!(a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && a.closest && a.closest('#app')); };
+function setSync(v) { if (SYNC === v) return; SYNC = v; if (!typing()) draw(); }
+// Sinkron antarperangkat lewat penyimpanan bersama milik halaman (bila tersedia untuk pembuka halaman ini).
+function push() { if (!CLOUD) return; DIRTY = true; if (BUSY) return; BUSY = true;
+  (async () => { try { while (DIRTY && CLOUD) { DIRTY = false; const c = clean(DB); LAST = JSON.stringify(c); await CLOUD.set({v: 1, db: c}); } setSync('sinkron'); } catch (e) { CLOUD = null; setSync('lokal'); } BUSY = false; })(); }
+async function initSync() {
+  try {
+    const db = await claude.use('db'); if (!db) return;
+    const ref = db.doc('atlas/state'); let first = true;
+    ref.onSnapshot(snap => {
+      if (snap.metadata.hasPendingWrites) return;
+      if (!snap.exists) { if (snap.metadata.fromCache || !first) return; first = false; CLOUD = ref; push(); return; }
+      first = false; const d = snap.data(); if (!d || typeof d.db !== 'object' || !d.db) return;
+      CLOUD = ref; const nd = clean(d.db), t = JSON.stringify(nd); setSync('sinkron');
+      if (t === LAST) return; DB = nd; LAST = t; try { localStorage.setItem(K, t); } catch (e) {}
+      if (typing()) PEND = true; else draw();
+    }, () => { CLOUD = null; setSync('lokal'); });
+  } catch (e) {}
+}
+addEventListener('focusout', () => { if (PEND) setTimeout(() => { if (PEND && !typing()) { PEND = false; draw(); } }, 80); });
+// Password lama yang masih tersimpan polos diubah menjadi hash sebelum data dikirim ke mana pun.
+(async () => { try { const u = DB.users[0]; if (u && u.pw && !u.ph) { u.ph = await sha(u.pw); delete u.pw; } } catch (e) {} LAST = norm(DB); save(); initSync(); })();
+const me = () => DB.users.find(x => x.id == ss.get('uid'));
+const item = id => DB.items.find(x => x.id == id);
+const out = id => DB.loans.filter(l => l.item == id && !l.kembali).reduce((s, l) => s + l.qty, 0);
+const avail = id => item(id).stok - out(id);
+const late = l => (l.kembali || iso(new Date())) > l.due;
+const flash = (t, m) => { FL = [t, m]; draw(); };
+const need = role => { const u = me(); if (u && (!role || u.role === role)) return u; flash('er', u ? 'Hanya admin yang boleh melakukan aksi ini.' : 'Sesi berakhir. Silakan masuk lagi.'); return null; };
+const ask = (text, fn) => { MODAL = {text, fn}; draw(); };
+
+// ---------- aksi ----------
+const A = {
+  async login(e) { e.preventDefault(); const un = e.target.un.value.trim().toLowerCase(), pw = e.target.pw.value; let h = ''; try { h = await sha(pw); } catch (er) { return flash('er', 'Browser ini tidak mendukung proses masuk. Buka lewat alamat https.'); }
+    const u = DB.users.find(x => x.un === un && x.ph === h);
+    if (!u) return flash('er', 'Username atau password salah.'); ss.set('uid', u.id); location.hash = '/dashboard'; draw(); },
+  logout() { ss.del('uid'); location.hash = '/login'; draw(); },
+  pinjam(e) { e.preventDefault(); if (!need()) return; const f = e.target, id = +f.item.value, qty = +f.qty.value;
+    if (!id) return flash('er', 'Pilih barang yang akan dipinjam.');
+    if (!Number.isInteger(qty) || qty < 1) return flash('er', 'Jumlah harus bilangan bulat minimal 1.');
+    if (qty > avail(id)) return flash('er', `Stok tidak cukup. Tersedia ${avail(id)} ${item(id).nama}.`);
+    if (!f.who.value) return flash('er', 'Pilih peminjam.');
+    if (!f.due.value || f.due.value < f.pinjam.value) return flash('er', 'Tanggal kembali tidak boleh sebelum tanggal pinjam.');
+    DB.loans.push({id: ++DB.seq, item: id, qty, who: f.who.value, pinjam: f.pinjam.value, due: f.due.value, kembali: null, perlu: f.perlu.value.trim()});
+    if (save()) flash('ok', 'Peminjaman dicatat.'); },
+  kembali(id) { if (!need()) return; const l = DB.loans.find(x => x.id == id); if (!l || l.kembali) return; l.kembali = iso(new Date());
+    if (save()) flash('ok', `${item(l.item).nama} dikembalikan dan masuk ke riwayat.`); },
+  barang(e) { e.preventDefault(); if (!need()) return; const f = e.target, n = f.nama.value.trim(), s = +f.stok.value;
+    if (n.length < 2) return flash('er', 'Nama barang minimal 2 karakter.'); if (!Number.isInteger(s) || s < 1) return flash('er', 'Stok harus bilangan bulat minimal 1.');
+    const ada = DB.items.find(x => x.nama.toLowerCase() === n.toLowerCase());
+    if (ada) { ada.stok += s; if (save()) flash('ok', `Stok ${ada.nama} bertambah ${s} menjadi ${ada.stok}.`); return; }
+    DB.items.push({id: ++DB.seq, nama: n, kat: f.kat.value.trim() || 'Umum', stok: s}); if (save()) flash('ok', 'Barang ditambahkan.'); },
+  stok(id, d) { if (!need()) return; const i = item(id); if (!i) return; const n = i.stok + d;
+    if (n < 0) return flash('er', 'Stok tidak boleh kurang dari 0.');
+    if (n < out(id)) return flash('er', `Stok ${i.nama} tidak bisa kurang dari ${out(id)} karena masih ada yang dipinjam.`);
+    i.stok = n; if (save()) flash('ok', `Stok ${i.nama} sekarang ${n}.`); },
+  ubahBarang(id) { if (!need()) return; EITEM = id; draw(); },
+  batalBarang() { EITEM = null; draw(); },
+  simpanBarang(e, id) { e.preventDefault(); if (!need()) return; const f = e.target, i = item(id); if (!i) return; const n = f.nama.value.trim().replace(/\s+/g, ' ');
+    if (n.length < 2) return flash('er', 'Nama barang minimal 2 karakter.');
+    if (DB.items.some(x => x.id != id && x.nama.toLowerCase() === n.toLowerCase())) return flash('er', 'Sudah ada barang dengan nama itu. Pakai tombol + untuk menambah stoknya.');
+    i.nama = n; i.kat = f.kat.value.trim() || 'Umum'; EITEM = null; if (save()) flash('ok', `Barang diubah menjadi ${n}.`); },
+  hapusBarang(id) { if (!need('admin')) return; if (out(id)) return flash('er', 'Barang masih dipinjam, tidak bisa dihapus.');
+    ask(`Hapus ${item(id).nama} dari daftar inventaris?`, () => { DB.items = DB.items.filter(x => x.id != id); save(); }); },
+  sesi(e) { e.preventDefault(); if (!need()) return; const f = e.target, k = f.kegiatan.value.trim();
+    if (k.length < 3) return flash('er', 'Nama kegiatan minimal 3 karakter.'); if (!f.tgl.value) return flash('er', 'Tanggal wajib diisi.');
+    if (!DB.members.length) return flash('er', 'Tambahkan nama anggota dulu sebelum membuat sesi.');
+    const rec = {}; DB.members.forEach(m => rec[m.id] = 'Alpa'); const s = {id: ++DB.seq, tgl: f.tgl.value, kegiatan: k, rec}; DB.att.push(s); SES = s.id; if (save()) flash('ok', 'Sesi absensi dibuat. Pilih status tiap anggota.'); },
+  hadir(sid, uid, v) { if (!need()) return; const s = DB.att.find(x => x.id == sid); if (s && ['Hadir', 'Izin', 'Sakit', 'Alpa'].includes(v)) { s.rec[uid] = v; save(); draw(); } },
+  bukaSesi(id) { SES = SES == id ? null : id; draw(); },
+  hapusSesi(id) { if (!need('admin')) return; ask('Hapus sesi absensi ini beserta datanya?', () => { DB.att = DB.att.filter(x => x.id != id); if (SES == id) SES = null; save(); }); },
+  anggota(e) { e.preventDefault(); if (!need()) return; const f = e.target, n = f.nama.value.trim().replace(/\s+/g, ' ');
+    if (n.length < 2) return flash('er', 'Nama minimal 2 karakter.');
+    if (DB.members.some(x => x.nama.toLowerCase() === n.toLowerCase())) return flash('er', 'Nama itu sudah ada di daftar anggota.');
+    const m = {id: ++DB.seq, nama: n}; DB.members.push(m); const s = DB.att.find(x => x.id == SES); if (s) s.rec[m.id] = 'Alpa';
+    if (save()) flash('ok', `${n} ditambahkan ke daftar anggota.`); },
+  hapusAnggota(id) { if (!need()) return; const m = DB.members.find(x => x.id == id); if (!m) return;
+    ask(`Hapus ${m.nama} dari daftar anggota? Nama ini juga hilang dari rekap semua sesi absensi.`, () => { DB.members = DB.members.filter(x => x.id != id); DB.att.forEach(a => delete a.rec[id]); save(); }); },
+  async akun(e) { e.preventDefault(); if (!need('admin')) return; const f = e.target, n = f.nama.value.trim().replace(/\s+/g, ' '), un = f.un.value.trim().toLowerCase(), pw = f.pw.value;
+    if (n.length < 2) return flash('er', 'Nama minimal 2 karakter.');
+    if (!/^[a-z0-9_.]{3,20}$/.test(un)) return flash('er', 'Username 3–20 karakter: huruf kecil, angka, titik, atau garis bawah.');
+    if (pw && pw.length < 6) return flash('er', 'Password baru minimal 6 karakter.');
+    let h = null; try { h = pw ? await sha(pw) : null; } catch (er) { return flash('er', 'Password tidak dapat diproses di browser ini.'); }
+    const u = me(); if (!u) return flash('er', 'Sesi berakhir. Silakan masuk lagi.');
+    u.nama = n; u.un = un; if (h) { u.ph = h; delete u.pw; } if (save()) flash('ok', 'Akun admin diperbarui.'); },
+  yes() { const m = MODAL; MODAL = null; if (m) { m.fn(); if (!FL) FL = ['ok', 'Berhasil dihapus.']; } draw(); },
+  no() { MODAL = null; draw(); },
+  cari(v) { Q = v; draw(); const e = $('#q'); if (e) { e.focus(); e.setSelectionRange(v.length, v.length); } },
+  reset() { ask('Kembalikan semua data ke data contoh? Semua perubahan akan hilang, termasuk username dan password admin.', () => { DB = seed(); EDIT = SES = null; save(); }); }
+};
+
+// ---------- tampilan ----------
+const sel = (n, opts, v) => `<select name="${n}">${opts.map(([a, b]) => `<option value="${esc(a)}" ${a == v ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>`;
+const loanRow = (l, aksi) => `<tr><td><b>${esc(item(l.item)?.nama ?? '(barang dihapus)')}</b> <span class="mut">×${l.qty}</span></td><td>${esc(l.who)}</td><td>${tgl(l.pinjam)}</td><td>${tgl(l.due)}</td>${aksi}</tr>`;
+const V = {
+  dashboard: u => {
+    const aktif = DB.loans.filter(l => !l.kembali), tel = aktif.filter(late), today = iso(new Date());
+    const hadirHari = DB.att.filter(a => a.tgl === today).reduce((s, a) => s + Object.values(a.rec).filter(v => v === 'Hadir').length, 0);
+    return `<h1>Halo, ${esc(u.nama.split(' ')[0])}</h1><p class="sub">Ringkasan inventaris dan kegiatan ATLAS hari ini, ${tgl(today)}.</p>
+    <section class="hero"><div class="big">${aktif.reduce((s, l) => s + l.qty, 0)}</div><div><b style="font-size:18px">barang sedang di luar</b><p>${tel.length ? `${tel.length} peminjaman melewati tenggat dan perlu ditagih.` : 'Semua peminjaman masih sesuai tenggat.'}</p>
+    <ul>${aktif.map(l => `<li>${esc(item(l.item)?.nama)} ×${l.qty} · ${esc(l.who.split(' ')[0])}</li>`).join('') || '<li>Tidak ada yang dipinjam</li>'}</ul></div></section>
+    <div class="grid"><div class="card"><div class="big">${DB.items.length}</div><div class="l">jenis barang di inventaris</div></div><div class="card"><div class="big">${DB.members.length}</div><div class="l">anggota terdaftar</div></div>
+    <div class="card"><div class="big">${DB.loans.filter(l => l.kembali).length}</div><div class="l">peminjaman sudah kembali</div></div><div class="card"><div class="big">${hadirHari}</div><div class="l">anggota hadir hari ini</div></div></div>
+    <h2>Peminjaman terlambat</h2>${tel.length ? `<div class="tw"><table><tr><th>Barang</th><th>Peminjam</th><th>Pinjam</th><th>Tenggat</th></tr>${tel.map(l => loanRow(l, '')).join('')}</table></div>` : '<div class="card empty">Tidak ada peminjaman yang terlambat.</div>'}`;
+  },
+  pinjam: u => `<h1>Peminjaman inventaris</h1><p class="sub">Catat barang yang keluar, lalu tandai saat dikembalikan. Barang yang sudah kembali pindah ke riwayat.</p>
+    <form class="card f" onsubmit="A.pinjam(event)"><label>Barang${sel('item', [['', 'Pilih barang'], ...DB.items.map(i => [i.id, `${i.nama} (tersedia ${avail(i.id)})`])])}</label>
+    <label>Jumlah<input name="qty" type="number" min="1" value="1"></label><label>Peminjam${sel('who', [['', 'Pilih peminjam'], ...DB.members.map(x => [x.nama, x.nama])])}</label>
+    <label>Tanggal pinjam<input name="pinjam" type="date" value="${iso(new Date())}"></label><label>Rencana kembali<input name="due" type="date" value="${ago(3)}"></label>
+    <label>Keperluan<input name="perlu" maxlength="80" placeholder="Contoh: rapat evaluasi"></label><button class="btn">Catat peminjaman</button></form>
+    <h2>Sedang dipinjam</h2>${(() => { const a = DB.loans.filter(l => !l.kembali); return a.length ? `<div class="tw"><table><tr><th>Barang</th><th>Peminjam</th><th>Pinjam</th><th>Tenggat</th><th>Status</th><th></th></tr>${a.map(l => loanRow(l, `<td>${late(l) ? '<span class="tag t-bad">Terlambat</span>' : '<span class="tag t-w">Dipinjam</span>'}</td><td><button class="btn sm" onclick="A.kembali(${l.id})">Tandai kembali</button></td>`)).join('')}</table></div>` : '<div class="card empty">Belum ada barang yang sedang dipinjam.</div>'; })()}
+    <h2>Daftar inventaris</h2><form class="card f" onsubmit="A.barang(event)" style="margin-bottom:10px"><label>Tambah barang<input name="nama" maxlength="60" placeholder="Nama barang"></label><label>Kategori<input name="kat" maxlength="30" placeholder="Contoh: Elektronik"></label><label>Jumlah<input name="stok" type="number" min="1" value="1"></label><button class="btn">Tambah ke daftar</button></form><p class="mut" style="margin:0 0 10px">Nama yang sudah ada akan menambah stoknya. Pakai tombol − dan + pada kolom Stok untuk mengurangi atau menambah satu per satu, dan tombol Ubah untuk mengganti nama atau kategori barang.</p><div class="tw"><table><tr><th>Barang</th><th>Kategori</th><th>Stok</th><th>Tersedia</th><th></th></tr>${DB.items.map(i => `<tr>${EITEM == i.id ? `<td><form id="fe" onsubmit="A.simpanBarang(event,${i.id})"></form><input form="fe" name="nama" maxlength="60" value="${esc(i.nama)}" aria-label="Nama barang"></td><td><input form="fe" name="kat" maxlength="30" value="${esc(i.kat)}" aria-label="Kategori"></td>` : `<td><b>${esc(i.nama)}</b></td><td>${esc(i.kat)}</td>`}<td><div class="acts"><button class="btn s sm" onclick="A.stok(${i.id},-1)" aria-label="Kurangi stok ${esc(i.nama)}">−</button><b>${i.stok}</b><button class="btn sm" onclick="A.stok(${i.id},1)" aria-label="Tambah stok ${esc(i.nama)}">+</button></div></td><td><div class="acts"><span>${avail(i.id)}</span><div class="bar"><b style="width:${i.stok ? avail(i.id) * 100 / i.stok : 0}%"></b></div></div></td><td><div class="acts">${EITEM == i.id ? `<button class="btn sm" form="fe">Simpan</button><button type="button" class="btn s sm" onclick="A.batalBarang()">Batal</button>` : `<button class="btn sm" onclick="A.ubahBarang(${i.id})">Ubah</button>`}${u.role === 'admin' ? `<button class="btn s sm" onclick="A.hapusBarang(${i.id})">Hapus</button>` : ''}</div></td></tr>`).join('')}</table></div>
+    `,
+  riwayat: () => {
+    const q = Q.toLowerCase(), h = DB.loans.filter(l => l.kembali && (`${item(l.item)?.nama} ${l.who} ${l.perlu}`).toLowerCase().includes(q)).sort((a, b) => b.kembali.localeCompare(a.kembali));
+    return `<h1>Riwayat peminjaman</h1><p class="sub">Peminjaman yang sudah dikembalikan. Data ini tercatat otomatis saat barang ditandai kembali.</p>
+    <label style="max-width:320px;margin-bottom:14px">Cari barang, peminjam, atau keperluan<input id="q" value="${esc(Q)}" oninput="A.cari(this.value)"></label>
+    ${h.length ? `<div class="tw"><table><tr><th>Barang</th><th>Peminjam</th><th>Pinjam</th><th>Tenggat</th><th>Kembali</th><th>Keperluan</th><th>Status</th></tr>${h.map(l => `<tr><td><b>${esc(item(l.item)?.nama ?? '(barang dihapus)')}</b> <span class="mut">×${l.qty}</span></td><td>${esc(l.who)}</td><td>${tgl(l.pinjam)}</td><td>${tgl(l.due)}</td><td>${tgl(l.kembali)}</td><td>${esc(l.perlu) || '–'}</td><td>${late(l) ? '<span class="tag t-bad">Terlambat</span>' : '<span class="tag t-ok">Tepat waktu</span>'}</td></tr>`).join('')}</table></div>` : `<div class="card empty">${Q ? 'Tidak ada riwayat yang cocok dengan pencarian.' : 'Belum ada barang yang dikembalikan.'}</div>`}`;
+  },
+  absensi: u => {
+    const s = DB.att.find(x => x.id == SES), tag = v => ({Hadir: 't-ok', Izin: 't-w', Sakit: 't-w', Alpa: 't-bad'}[v]);
+    return `<h1>Absensi kegiatan</h1><p class="sub">Buat sesi untuk setiap kegiatan, lalu pilih status kehadiran tiap anggota.</p>
+    <form class="card f" onsubmit="A.sesi(event)"><label>Nama kegiatan<input name="kegiatan" maxlength="60" placeholder="Contoh: Rapat rutin"></label><label>Tanggal<input name="tgl" type="date" value="${iso(new Date())}"></label><button class="btn">Buat sesi</button></form>
+    <h2>Daftar anggota</h2><div class="card"><form class="f" onsubmit="A.anggota(event)" style="margin-bottom:12px"><label>Tambah nama<input name="nama" maxlength="60" autocomplete="off" placeholder="Nama lengkap anggota"></label><button class="btn">Tambah nama</button></form>
+    ${DB.members.length ? `<div class="chips">${DB.members.map(m => `<span class="chip">${esc(m.nama)}<button type="button" onclick="A.hapusAnggota(${m.id})" aria-label="Hapus ${esc(m.nama)}">×</button></span>`).join('')}</div>` : '<div class="empty" style="padding:8px">Belum ada nama. Tambahkan nama anggota di atas.</div>'}</div>
+    <p class="mut" style="margin:8px 0 0">Nama yang baru ditambahkan ikut di sesi yang sedang dibuka dan di semua sesi berikutnya.</p>
+    <h2>Daftar sesi</h2>${DB.att.length ? `<div class="tw"><table><tr><th>Kegiatan</th><th>Tanggal</th><th>Hadir</th><th class="hm">Izin/Sakit</th><th class="hm">Alpa</th><th></th></tr>${[...DB.att].sort((a, b) => b.tgl.localeCompare(a.tgl)).map(a => { const c = v => DB.members.filter(x => v.includes(a.rec[x.id])).length;
+      return `<tr><td><b>${esc(a.kegiatan)}</b></td><td>${tgl(a.tgl)}</td><td>${c(['Hadir'])}</td><td class="hm">${c(['Izin', 'Sakit'])}</td><td class="hm">${c(['Alpa'])}</td><td><div class="acts"><button class="btn sm ${SES == a.id ? 's' : ''}" onclick="A.bukaSesi(${a.id})">${SES == a.id ? 'Tutup' : 'Isi absensi'}</button>${u.role === 'admin' ? `<button class="btn s sm" onclick="A.hapusSesi(${a.id})">Hapus</button>` : ''}</div></td></tr>`; }).join('')}</table></div>` : '<div class="card empty">Belum ada sesi absensi. Buat sesi pertama di atas.</div>'}
+    ${s ? `<h2>${esc(s.kegiatan)}, ${tgl(s.tgl)}</h2><div class="tw"><table><tr><th>Anggota</th><th>Status</th></tr>${DB.members.filter(x => x.id in s.rec).map(x => `<tr><td>${esc(x.nama)}</td><td><div class="acts"><select style="width:auto" onchange="A.hadir(${s.id},${x.id},this.value)" aria-label="Status ${esc(x.nama)}">${['Hadir', 'Izin', 'Sakit', 'Alpa'].map(v => `<option ${s.rec[x.id] === v ? 'selected' : ''}>${v}</option>`).join('')}</select><span class="tag ${tag(s.rec[x.id] || 'Alpa')}">${s.rec[x.id] || 'Alpa'}</span></div></td></tr>`).join('')}</table></div>` : ''}`;
+  },
+  akun: u => `<h1>Akun</h1><p class="sub">Hanya ada satu akun, yaitu admin. Nama, username, dan password bisa diubah di sini.</p>
+    <form class="card f" onsubmit="A.akun(event)"><label>Nama<input name="nama" maxlength="60" value="${esc(u.nama)}"></label><label>Username<input name="un" maxlength="20" autocapitalize="none" value="${esc(u.un)}"></label>
+    <label>Password baru (kosongkan bila tetap)<input name="pw" type="password" autocomplete="new-password"></label><button class="btn">Simpan perubahan</button></form>
+    <p><button class="btn s sm" onclick="A.reset()">Kembalikan ke data contoh</button></p>`
+};
+const NAV = [['dashboard', 'Dashboard'], ['pinjam', 'Peminjaman'], ['riwayat', 'Riwayat'], ['absensi', 'Absensi'], ['akun', 'Akun', 'admin']];
+
+function draw() {
+  try {
+    const u = me(), r = location.hash.replace(/^#\//, '') || 'dashboard';
+    if (!u) { location.hash = '/login'; $('#app').innerHTML = `<div class="login"><div class="brand" style="font:700 30px Georgia,serif">ATLAS<i style="color:var(--acc);font-style:normal">.</i></div><h1>Masuk</h1><p class="sub">Catat inventaris, peminjaman, dan kehadiran kegiatan.</p>${FL ? `<div class="msg ${FL[0]}">${esc(FL[1])}</div>` : ''}
+      <form class="card" onsubmit="A.login(event)" style="display:grid;gap:12px"><label>Username<input name="un" autocomplete="username" autocapitalize="none" required></label><label>Password<input name="pw" type="password" autocomplete="current-password" required></label><button class="btn">Masuk</button></form>
+      </div>`; FL = null; return; }
+    let v = NAV.find(n => n[0] === r);
+    if (!v) { location.hash = '/dashboard'; v = NAV[0]; }
+    const page = v[2] && u.role !== v[2] ? `<h1>Akses ditolak</h1><p class="sub">Halaman ini hanya untuk admin.</p><a class="btn" style="display:inline-block;text-decoration:none" href="#/dashboard">Kembali ke dashboard</a>` : V[v[0]](u);
+    $('#app').innerHTML = `<div class="shell"><nav class="rail" aria-label="Menu utama"><div class="brand">ATLAS<i>.</i></div><div class="who">${esc(u.nama)} · Admin</div>
+      ${NAV.filter(n => !n[2] || u.role === n[2]).map(n => `<a href="#/${n[0]}" class="${n[0] === v[0] ? 'on' : ''}">${n[1]}</a>`).join('')}<div class="sp"></div><button class="lk" onclick="A.logout()">Keluar</button></nav>
+      <main>${FL ? `<div class="msg ${FL[0]}" role="status">${esc(FL[1])}</div>` : ''}${page}<p class="sync">${SYNC === 'sinkron' ? 'Data tersinkron antarperangkat.' : 'Data hanya tersimpan di perangkat ini.'}</p></main></div>
+      ${MODAL ? `<div class="modal" role="dialog" aria-modal="true"><div class="card"><h3>Konfirmasi</h3><p>${esc(MODAL.text)}</p><div class="acts"><button class="btn d" onclick="A.yes()">Ya, hapus</button><button class="btn s" onclick="A.no()">Batal</button></div></div></div>` : ''}`;
+    FL = null;
+  } catch (err) { console.error(err); $('#app').innerHTML = '<main><h1>Terjadi kesalahan</h1><p class="sub">Halaman tidak dapat ditampilkan. Muat ulang halaman ini.</p></main>'; }
+}
+addEventListener('hashchange', () => { Q = ''; draw(); }); draw();
+</script>
+</body>
+</html>
